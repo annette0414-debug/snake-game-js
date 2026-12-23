@@ -1,0 +1,12 @@
+{
+  "name": "snake-game-js",
+  "version": "1.0.0",
+  "description": "The classic Snake arcade game in vanilla JavaScript — Canvas rendering, keyboard/touch controls, no dependencies, no build step.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/test-game.js"
+  },
+  "license": "MIT",
+  "dependencies": {}
+}

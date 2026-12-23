@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Snake — the classic arcade game rebuilt in vanilla JavaScript. No Python, no libraries, no build step." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐍</text></svg>" />
+  <title>Snake — JavaScript Game</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>🐍 Snake</h1>
+    <p>The classic arcade game, rebuilt in vanilla JavaScript</p>
+  </header>
+
+  <main>
+    <div class="hud">
+      <div class="stat">Score<br /><strong id="score">0</strong></div>
+      <div class="stat">Best<br /><strong id="best">0</strong></div>
+      <div class="stat">
+        <label for="speed">Speed
+          <select id="speed">
+            <option value="180">Chill</option>
+            <option value="130" selected>Classic</option>
+            <option value="90">Fast</option>
+            <option value="60">Turbo 🚀</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="board-wrap">
+      <canvas id="board" width="400" height="400" aria-label="Snake game board"></canvas>
+      <div id="overlay" class="overlay">
+        <h2 id="overlay-title">Ready to play?</h2>
+        <p id="overlay-text">Use the arrow keys or WASD.<br />Eat the apples. Don't bite yourself!</p>
+        <button id="start-btn" type="button">▶ Start game</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="pause-btn" type="button" disabled>⏸ Pause</button>
+      <button id="restart-btn" type="button">↺ Restart</button>
+    </div>
+
+    <div class="dpad" aria-label="Mobile direction pad">
+      <button type="button" data-dir="up">▲</button>
+      <button type="button" data-dir="left">◀</button>
+      <button type="button" data-dir="down">▼</button>
+      <button type="button" data-dir="right">▶</button>
+    </div>
+
+    <p class="hint">⌨️ Arrow keys / WASD to move · <kbd>Space</kbd> to pause · swipe on touch screens</p>
+  </main>
+
+  <footer>Part of a two-project JavaScript portfolio · MIT licensed</footer>
+
+  <script src="js/game-logic.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
