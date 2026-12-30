@@ -19,7 +19,8 @@
   let game = createGame(); // 20x20 grid on a 400x400 canvas
   let timer = null;
   let paused = false;
-  let best = Number(localStorage.getItem("snake-best") || 0);
+  let best = 0;
+  try { best = Number(localStorage.getItem("snake-best") || 0) || 0; } catch { /* storage unavailable (e.g. sandboxed iframe) */ }
   bestEl.textContent = best;
 
   const CELL = canvas.width / game.cols;
@@ -48,9 +49,14 @@
     game.snake.forEach((seg, i) => {
       const pad = i === 0 ? 1.5 : 2.5;
       ctx.fillStyle = i === 0 ? "#4ade80" : `rgb(${34 + i * 2}, ${197 - Math.min(i * 8, 90)}, 94)`;
-      ctx.beginPath();
-      ctx.roundRect(seg.x * CELL + pad, seg.y * CELL + pad, CELL - pad * 2, CELL - pad * 2, 6);
-      ctx.fill();
+      const x = seg.x * CELL + pad, y = seg.y * CELL + pad, w = CELL - pad * 2;
+      if (typeof ctx.roundRect === "function") {
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, w, 6);
+        ctx.fill();
+      } else {
+        ctx.fillRect(x, y, w, w); // older browsers without roundRect
+      }
     });
   }
 
@@ -59,7 +65,7 @@
     if (game.score > best) {
       best = game.score;
       bestEl.textContent = best;
-      localStorage.setItem("snake-best", String(best));
+      try { localStorage.setItem("snake-best", String(best)); } catch { /* best score just won't persist */ }
     }
   }
 
