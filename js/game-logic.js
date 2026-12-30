@@ -23,6 +23,11 @@
    *        rng is injectable so tests can be deterministic.
    */
   function createGame({ cols = 20, rows = 20, rng = Math.random } = {}) {
+    // The starting snake is 3 cells long, centred horizontally, so a
+    // narrower board would place its tail off-board.
+    if (!Number.isInteger(cols) || !Number.isInteger(rows) || cols < 4 || rows < 3) {
+      throw new RangeError(`Board must be at least 4x3, got ${cols}x${rows}`);
+    }
     const midY = Math.floor(rows / 2);
     const midX = Math.floor(cols / 2);
     const game = {
@@ -58,7 +63,9 @@
       }
     }
     if (free.length === 0) return null;
-    return free[Math.floor(game.rng() * free.length)];
+    // Clamp guards against a misbehaving rng returning >= 1 (or < 0).
+    const index = Math.min(free.length - 1, Math.max(0, Math.floor(game.rng() * free.length)));
+    return free[index];
   }
 
   /**
