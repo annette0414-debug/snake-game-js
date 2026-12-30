@@ -1,6 +1,6 @@
 /* Smoke tests for Snake logic. Run: npm test  (or: node tests/test-game.js) */
 const assert = require("assert");
-const { createGame, setDirection, step } = require("../js/game-logic.js");
+const { createGame, setDirection, step, placeFood } = require("../js/game-logic.js");
 
 // Deterministic rng helpers
 const noJitter = () => 0; // always picks the first free cell
@@ -61,11 +61,29 @@ function testSelfCollision() {
   assert.strictEqual(g.alive, false);
 }
 
+function testPlaceFoodClampsRng() {
+  // Regression: an rng returning >= 1 must not index past the free-cell list.
+  const g = createGame({ rng: () => 1 });
+  assert.ok(g.food, "food should be placed even when rng() returns 1");
+  assert.ok(g.food.x >= 0 && g.food.x < g.cols && g.food.y >= 0 && g.food.y < g.rows);
+  const g2 = createGame({ rng: () => 0 });
+  g2.rng = () => 99;
+  assert.ok(placeFood(g2), "placeFood must clamp large rng values too");
+}
+
+function testRejectsTooSmallBoard() {
+  // Regression: a 3-wide board put the starting tail at x = -1.
+  assert.throws(() => createGame({ cols: 3, rows: 20 }), RangeError);
+  assert.throws(() => createGame({ cols: 20, rows: 2 }), RangeError);
+}
+
 testInitialState();
 testMovesRight();
 testCannotReverse();
 testEatingGrowsAndScores();
 testWallCollision();
 testSelfCollision();
+testPlaceFoodClampsRng();
+testRejectsTooSmallBoard();
 
 console.log("✅ All tests passed");
